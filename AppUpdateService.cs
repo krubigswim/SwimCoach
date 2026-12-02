@@ -57,12 +57,12 @@ public sealed class AppUpdateService
                 : manifest.VersionName;
 
             var notes = string.IsNullOrWhiteSpace(manifest.ReleaseNotes)
-                ? "มีเวอร์ชันใหม่พร้อมใช้งาน"
+                ? "A new version is available."
                 : manifest.ReleaseNotes;
 
             var updateNow = await page.DisplayAlert(
-                $"SwimCoach มีเวอร์ชันใหม่ {version}",
-                $"{notes}\n\nต้องการดาวน์โหลดและติดตั้งตอนนี้หรือไม่?",
+                $"SwimCoach Update Available — v{version}",
+                $"{notes}\n\nWould you like to download and install it now?",
                 "Update Now",
                 "Later");
 
@@ -85,8 +85,8 @@ public sealed class AppUpdateService
         {
             await page.DisplayAlert(
                 "SwimCoach Update",
-                "กำลังดาวน์โหลดอัปเดต กรุณารอสักครู่",
-                "ตกลง");
+                "Downloading the update. Please wait...",
+                "OK");
 
             using var response = await Http.GetAsync(
                 manifest.ApkUrl,
@@ -112,9 +112,9 @@ public sealed class AppUpdateService
             {
                 File.Delete(apkPath);
                 await page.DisplayAlert(
-                    "ตรวจสอบไฟล์ไม่ผ่าน",
-                    "SHA-256 ของไฟล์ APK ไม่ตรงกับข้อมูลบน GitHub ยกเลิกการติดตั้งเพื่อความปลอดภัย",
-                    "ตกลง");
+                    "File Verification Failed",
+                    "The APK's SHA-256 checksum does not match the GitHub manifest. Installation has been canceled for your safety.",
+                    "OK");
                 return;
             }
 
@@ -126,9 +126,9 @@ public sealed class AppUpdateService
         catch (Exception ex)
         {
             await page.DisplayAlert(
-                "อัปเดตไม่สำเร็จ",
-                $"ไม่สามารถดาวน์โหลดหรือเปิดตัวติดตั้งได้\n{ex.Message}",
-                "ตกลง");
+                "Update Failed",
+                $"Unable to download the update or open the installer.\n{ex.Message}",
+                "OK");
         }
     }
 #endif
