@@ -114,8 +114,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6
-          name: SwimCoach v1.6
+          tag_name: v1.7
+          name: SwimCoach v1.7
           target_commitish: ${{ github.sha }}
           generate_release_notes: true
           files: release/SwimCoach.apk
@@ -129,11 +129,11 @@ jobs:
         run: |
           cat > latest.json <<EOF
           {
-            "versionCode": 4,
-            "versionName": "1.6",
+            "versionCode": 5,
+            "versionName": "1.7",
             "apkUrl": "https://github.com/krubigswim/SwimCoach/releases/latest/download/SwimCoach.apk",
             "sha256": "$APK_SHA256",
-            "releaseNotes": "SwimCoach v1.6 - Smart Auto Update verification release"
+            "releaseNotes": "SwimCoach v1.7 - English update notifications"
           }
           EOF
           git config user.name "github-actions[bot]"
