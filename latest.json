@@ -1,7 +1,7 @@
 {
-  "versionCode": 5,
-  "versionName": "1.7",
+  "versionCode": 6,
+  "versionName": "1.8",
   "apkUrl": "https://github.com/krubigswim/SwimCoach/releases/latest/download/SwimCoach.apk",
-  "sha256": "cf03b7f400aaf8effae1c123e7c5a8c7f2585782229ab29b2f1dd8e966574392",
-  "releaseNotes": "SwimCoach v1.7 - English update notifications"
+  "sha256": "a33d1a3d36a28ef046d84ef99b045a5e1c353c4ad41d8fb08c85bffc4f2efa50",
+  "releaseNotes": "SwimCoach v1.8 - History editing layout and version display"
 }
