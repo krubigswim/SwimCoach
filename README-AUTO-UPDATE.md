@@ -41,3 +41,14 @@ Then update the matching version values and release tag in the workflow and `lat
 ## Signing compatibility warning
 
 The existing v1.3 APK fingerprint was matched against the local Xamarin debug keystore. Keep this keystore backed up securely and use this exact keystore for every APK update. A different signing certificate will not update the existing installation. This debug certificate is suitable only to preserve compatibility with the already distributed debug-signed app; for a future production migration, plan a separate user-data migration path before changing certificates.
+
+
+## Isolated end-to-end updater test
+
+This branch is a test-only channel. Its app checks:
+`https://raw.githubusercontent.com/krubigswim/SwimCoach/test/autoupdate-e2e/latest-test.json`
+
+It does not read or modify the production `main/latest.json`. The test APK is expected at:
+`https://raw.githubusercontent.com/krubigswim/SwimCoach/test/autoupdate-e2e/test-assets/SwimCoach-v1.9.2-test.apk`
+
+The test APK must be signed with the existing SwimCoach certificate. Do not merge this branch into main or publish a production release. After testing, the test branch and test APK can be removed.
