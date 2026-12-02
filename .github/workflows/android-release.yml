@@ -15,15 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
 
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -32,7 +32,7 @@ jobs:
         run: dotnet workload install maui-android
 
       - name: Restore
-        run: dotnet restore SwimCoach.csproj
+        run: dotnet restore SwimCoach.csproj -p:BuildAndroidOnly=true
 
       - name: Restore signing keystore
         env:
@@ -54,6 +54,7 @@ jobs:
             -f net10.0-android \
             -c Release \
             -r android-arm64 \
+            -p:BuildAndroidOnly=true \
             -p:AndroidPackageFormats=apk \
             -p:AndroidKeyStore=true \
             -p:AndroidSigningKeyStore="$RUNNER_TEMP/swimcoach-debug.keystore" \
