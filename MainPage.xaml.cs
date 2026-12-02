@@ -93,8 +93,8 @@ public partial class MainPage : ContentPage
         BuildInterface();
         LoadData();
         RefreshAthletes();
-        // Collapse Athlete Management on startup when an athlete is already selected.
-        SetAthleteManagementCollapsed(_athletePicker.SelectedIndex >= 0);
+        // Collapse Athlete Management on startup whenever at least one athlete is saved on this device.
+        SetAthleteManagementCollapsed(_athletes.Count > 0);
         RefreshHistory();
         RefreshPersonalBests();
         RefreshPerformanceChart();
