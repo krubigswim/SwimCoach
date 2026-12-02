@@ -1756,7 +1756,19 @@ public partial class MainPage : ContentPage
             panel.HorizontalOptions = LayoutOptions.Fill;
             if (_isHistoryEditMode)
             {
-                var row = new HorizontalStackLayout { Spacing = 8, VerticalOptions = LayoutOptions.Center };
+                // Use a two-column Grid so the history card keeps the same full width
+                // in Edit mode as it has in normal display mode.
+                var row = new Grid
+                {
+                    ColumnDefinitions =
+                    {
+                        new ColumnDefinition(GridLength.Auto),
+                        new ColumnDefinition(GridLength.Star)
+                    },
+                    ColumnSpacing = 8,
+                    HorizontalOptions = LayoutOptions.Fill,
+                    VerticalOptions = LayoutOptions.Center
+                };
                 var selectCheck = new CheckBox
                 {
                     Color = Color.FromArgb("#4D91D9"),
@@ -1768,8 +1780,8 @@ public partial class MainPage : ContentPage
                     if (e.Value) _selectedHistoryIds.Add(session.Id);
                     else _selectedHistoryIds.Remove(session.Id);
                 };
-                row.Add(selectCheck);
-                row.Add(panel);
+                row.Add(selectCheck, 0, 0);
+                row.Add(panel, 1, 0);
                 _historyList.Add(row);
             }
             else
