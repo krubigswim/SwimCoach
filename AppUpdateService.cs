@@ -13,7 +13,7 @@ namespace SwimCoach;
 public sealed class AppUpdateService
 {
     private const string ManifestUrl =
-        "https://raw.githubusercontent.com/krubigswim/SwimCoach/main/latest.json";
+        "https://raw.githubusercontent.com/krubigswim/SwimCoach/test/autoupdate-e2e/latest-test.json";
 
     private static readonly HttpClient Http = new()
     {
