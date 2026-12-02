@@ -31,8 +31,8 @@ jobs:
       - name: Install MAUI Android workload
         run: dotnet workload install maui-android
 
-      - name: Restore
-        run: dotnet restore SwimCoach.csproj
+      - name: Restore Android only
+        run: dotnet restore SwimCoach.csproj -p:BuildAndroidOnly=true
 
       - name: Restore signing keystore
         env:
