@@ -1,4 +1,4 @@
-แนะนำแอป SwimCoach
+แนะนำแอป SwimCoach - Auto Update
 
 SWIMCOACH (APK for Android)
 Your Swimming Training Stopwatch & Performance Tracker
