@@ -89,6 +89,7 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
+        Title = $"SwimCoach by KruBig KhonKaen v{AppInfo.Current.VersionString}";
         Application.Current!.UserAppTheme = AppTheme.Dark;
         BuildInterface();
         LoadData();
