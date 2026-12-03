@@ -1,7 +1,7 @@
-{
+﻿{
   "versionCode": 10,
-  "versionName": "1.9.3 TEST",
-  "apkUrl": "https://example.invalid/SwimCoach-test.apk",
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "releaseNotes": "ทดสอบการแจ้งเตือน Auto Update และปุ่ม Later เท่านั้น"
+  "versionName": "1.9.3",
+  "apkUrl": "https://raw.githubusercontent.com/krubigswim/SwimCoach/test/autoupdate-e2e/test-assets/SwimCoach-v1.9.3-test.apk",
+  "sha256": "0FC3AAD9BFC76D067F37E8F685BBA3EFCFA9DA226B1EE0C9C051EB5647C89D00",
+  "releaseNotes": "SwimCoach v1.9.3 - Auto Update end-to-end test"
 }
