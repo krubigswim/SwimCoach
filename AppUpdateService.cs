@@ -1,3 +1,4 @@
+using System.Net.Http.Headers;
 using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text.Json;
@@ -32,7 +33,28 @@ public sealed class AppUpdateService
 
         try
         {
-            using var response = await Http.GetAsync(ManifestUrl);
+            // Prevent stale GitHub Raw / CDN responses.
+            var cacheBuster = Guid.NewGuid().ToString("N");
+            var separator = ManifestUrl.Contains('?') ? '&' : '?';
+            var requestUrl = $"{ManifestUrl}{separator}_cb={cacheBuster}";
+
+            using var request = new HttpRequestMessage(
+                HttpMethod.Get,
+                requestUrl);
+
+            request.Headers.CacheControl = new CacheControlHeaderValue
+            {
+                NoCache = true,
+                NoStore = true,
+                MustRevalidate = true
+            };
+
+            request.Headers.Pragma.ParseAdd("no-cache");
+
+            using var response = await Http.SendAsync(
+                request,
+                HttpCompletionOption.ResponseHeadersRead);
+
             response.EnsureSuccessStatusCode();
 
             await using var stream = await response.Content.ReadAsStreamAsync();
@@ -71,9 +93,12 @@ public sealed class AppUpdateService
 
             await DownloadVerifyAndInstallAsync(page, manifest);
         }
-        catch
+        catch (Exception ex)
         {
-            // Offline, timeout, missing manifest, or server errors must not block startup.
+            System.Diagnostics.Debug.WriteLine(
+                $"[AutoUpdate] Check failed: {ex}");
+
+            // Update errors must not block app startup.
         }
 #endif
     }
