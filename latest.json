@@ -1,7 +1,7 @@
 {
-  "versionCode": 6,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9.3",
   "apkUrl": "https://github.com/krubigswim/SwimCoach/releases/latest/download/SwimCoach.apk",
-  "sha256": "bf3ce3700149e1fb430edf0267f6981c9ce425c29465fe231933afd3668777fd",
-  "releaseNotes": "SwimCoach v1.8 - History editing layout and version display"
+  "sha256": "559cb6968e2c3c6f6abb3c8971fded1c8b77077d9c3046a3729af59cee901a47",
+  "releaseNotes": "SwimCoach v1.9.3 - Production Auto Update with cache-busted manifest checks"
 }
