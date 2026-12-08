@@ -2,6 +2,6 @@
   "versionCode": 12,
   "versionName": "1.9.5",
   "apkUrl": "https://github.com/krubigswim/SwimCoach/releases/latest/download/SwimCoach.apk",
-  "sha256": "85b7b1141db855ee112645d4e4c041d1b7b5fd08c90400d79b7ce06b534534a1",
+  "sha256": "79fc6346a4b3f5c7e224218f79ebf33874147d435f913d4346058c21593ac930",
   "releaseNotes": "SwimCoach v1.9.5 - Custom distance, event ordering and history record count"
 }
