@@ -29,6 +29,7 @@ public partial class MainPage : ContentPage
     private Entry _athleteEntry = null!;
     private DatePicker _athleteBirthDatePicker = null!;
     private Picker _distancePicker = null!;
+    private Entry _customDistanceEntry = null!;
     private Picker _strokePicker = null!;
     private VerticalStackLayout _athleteManagementBody = null!;
     private Label _athleteSummaryLabel = null!;
@@ -46,6 +47,7 @@ public partial class MainPage : ContentPage
     private Label _streamlineLabel = null!;
     private VerticalStackLayout _lapList = null!;
     private Picker _historyLimitPicker = null!;
+    private Label _historyTitleLabel = null!;
     private Button _historyAllAthletesButton = null!;
     private bool _showAllHistory;
     private bool _isHistoryEditMode;
@@ -92,7 +94,7 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
-        Title = $"SwimCoach by KruBig KhonKaen v{AppInfo.Current.VersionString}";
+        Title = $"SwimCoach by KruBig v{AppInfo.Current.VersionString}";
         Application.Current!.UserAppTheme = AppTheme.Dark;
         BuildInterface();
         UpdateStopwatchEventLabel();
@@ -234,12 +236,27 @@ public partial class MainPage : ContentPage
         _distancePicker = new Picker { Title = "Select Distance", TextColor = Color.FromArgb("#E5E7EB"), BackgroundColor = Color.FromArgb("#303030") };
         _distancePicker.ItemsSource = new List<string> { "25 m", "50 m", "100 m", "200 m", "400 m", "800 m", "1500 m", "Other" };
         _distancePicker.SelectedIndex = 0;
-        _distancePicker.SelectedIndexChanged += (_, _) => UpdateSwimSetupSummary();
+        _customDistanceEntry = new Entry
+        {
+            Placeholder = "Enter distance in meters",
+            Keyboard = Keyboard.Numeric,
+            TextColor = Color.FromArgb("#E5E7EB"),
+            PlaceholderColor = Color.FromArgb("#9CA3AF"),
+            BackgroundColor = Color.FromArgb("#303030"),
+            IsVisible = false
+        };
+        _distancePicker.SelectedIndexChanged += (_, _) =>
+        {
+            _customDistanceEntry.IsVisible = _distancePicker.SelectedItem?.ToString() == "Other";
+            UpdateSwimSetupSummary();
+        };
+        _customDistanceEntry.TextChanged += (_, _) => UpdateSwimSetupSummary();
         _swimSetupBody.Add(_distancePicker);
+        _swimSetupBody.Add(_customDistanceEntry);
 
         _swimSetupBody.Add(new Label { Text = "Select Stroke", FontSize = 13, TextColor = Color.FromArgb("#B8C4D0") });
         _strokePicker = new Picker { Title = "Select Stroke", TextColor = Color.FromArgb("#E5E7EB"), BackgroundColor = Color.FromArgb("#303030") };
-        _strokePicker.ItemsSource = new List<string> { "Freestyle", "Backstroke", "Breaststroke", "Butterfly", "IM", "Other" };
+        _strokePicker.ItemsSource = new List<string> { "Freestyle", "Butterfly", "Breaststroke", "Backstroke", "IM", "Other" };
         _strokePicker.SelectedIndex = 0;
         _strokePicker.SelectedIndexChanged += (_, _) => UpdateSwimSetupSummary();
         _swimSetupBody.Add(_strokePicker);
@@ -543,7 +560,8 @@ public partial class MainPage : ContentPage
             ColumnSpacing = 6,
             VerticalOptions = LayoutOptions.Center
         };
-        var historyTitle = SectionTitleWithIcon("Swim History", "🕒", "#60A5FA");
+        var historyTitle = SectionTitleWithIcon("Swim History (0 Records)", "🕒", "#60A5FA");
+        _historyTitleLabel = historyTitle.Children.OfType<Label>().Last();
         historyTitle.VerticalOptions = LayoutOptions.Center;
         historyHeader.Add(historyTitle, 0, 0);
 
@@ -841,16 +859,58 @@ public partial class MainPage : ContentPage
     {
         if (_swimSetupSummaryLabel is null) return;
         var stroke = _strokePicker?.SelectedItem?.ToString() ?? "Unselected stroke";
-        var distance = _distancePicker?.SelectedItem?.ToString() ?? "Unselected distance";
+        var distance = GetSelectedDistance();
         _swimSetupSummaryLabel.Text = $"{stroke} · {distance}";
         UpdateStopwatchEventLabel();
+    }
+
+    private string GetSelectedDistance()
+    {
+        var selected = _distancePicker?.SelectedItem?.ToString();
+        if (selected != "Other") return selected ?? "Unselected distance";
+
+        var customText = _customDistanceEntry?.Text?.Trim();
+        return int.TryParse(customText, NumberStyles.None, CultureInfo.InvariantCulture, out int meters) && meters > 0
+            ? $"{meters} m"
+            : "Other";
+    }
+
+    private static int GetEventSortOrder(string? distance, string? stroke)
+    {
+        string normalizedStroke = (stroke ?? "").Trim();
+        string normalizedDistance = (distance ?? "").Trim();
+        if (normalizedStroke.Equals("Other", StringComparison.OrdinalIgnoreCase) ||
+            normalizedDistance.Equals("Other", StringComparison.OrdinalIgnoreCase))
+            return 10000;
+
+        string numericDistance = normalizedDistance.Replace("m", "", StringComparison.OrdinalIgnoreCase).Trim();
+        if (!int.TryParse(numericDistance, NumberStyles.None, CultureInfo.InvariantCulture, out int meters))
+            return 9000;
+
+        int strokeOrder = normalizedStroke.ToLowerInvariant() switch
+        {
+            "freestyle" => 0,
+            "butterfly" => 1,
+            "breaststroke" => 2,
+            "backstroke" => 3,
+            "im" when meters == 100 => 0,
+            "im" when meters == 200 => 0,
+            _ => 50
+        };
+
+        if (meters == 25 && strokeOrder <= 3) return strokeOrder;
+        if (meters == 50 && strokeOrder <= 3) return 4 + strokeOrder;
+        if (normalizedStroke.Equals("IM", StringComparison.OrdinalIgnoreCase) && meters == 100) return 8;
+        if (normalizedStroke.Equals("IM", StringComparison.OrdinalIgnoreCase) && meters == 200) return 9;
+
+        return 100 + meters;
     }
 
     private void UpdateStopwatchEventLabel()
     {
         if (_stopwatchEventLabel is null) return;
         var stroke = _strokePicker?.SelectedItem?.ToString() ?? "—";
-        var distance = _distancePicker?.SelectedItem?.ToString() ?? "—";
+        var distance = GetSelectedDistance();
         _stopwatchEventLabel.Text = $"{stroke} · {distance}";
     }
 
@@ -1442,11 +1502,24 @@ public partial class MainPage : ContentPage
             return;
         }
 
+        string selectedDistance = GetSelectedDistance();
+        if (_distancePicker.SelectedItem?.ToString() == "Other" &&
+            !int.TryParse(_customDistanceEntry.Text?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int customMeters))
+        {
+            await DisplayAlertAsync("Invalid Distance", "Please enter a valid distance in meters (a positive whole number).", "OK");
+            return;
+        }
+        else if (_distancePicker.SelectedItem?.ToString() == "Other" && customMeters <= 0)
+        {
+            await DisplayAlertAsync("Invalid Distance", "Distance must be greater than 0 meters.", "OK");
+            return;
+        }
+
         var session = new TrainingSession
         {
             Id = Guid.NewGuid().ToString(),
             AthleteName = athleteName,
-            Distance = _distancePicker.SelectedItem?.ToString() ?? "Unspecified",
+            Distance = selectedDistance,
             Stroke = _strokePicker.SelectedItem?.ToString() ?? "Unspecified",
             TotalMilliseconds = _stopwatch.ElapsedMilliseconds,
             StreamlineMilliseconds = _streamlineTime.HasValue ? (long)_streamlineTime.Value.TotalMilliseconds : null,
@@ -1495,8 +1568,8 @@ public partial class MainPage : ContentPage
             .Where(x => x.AthleteName.Equals(selectedAthlete, StringComparison.OrdinalIgnoreCase))
             .GroupBy(x => new { x.Distance, x.Stroke })
             .Select(group => group.OrderBy(x => x.TotalMilliseconds).ThenBy(x => x.RecordedAt).First())
-            .OrderBy(x => x.Distance)
-            .ThenBy(x => x.Stroke)
+            .OrderBy(x => GetEventSortOrder(x.Distance, x.Stroke))
+            .ThenBy(x => int.TryParse(x.Distance.Replace("m", "", StringComparison.OrdinalIgnoreCase).Trim(), out int meters) ? meters : int.MaxValue)
             .ToList();
 
         if (!_hasInitializedPersonalBestCollapse)
@@ -1564,7 +1637,14 @@ public partial class MainPage : ContentPage
         }
 
         var athleteSessions = _sessions.Where(x => x.AthleteName.Equals(athlete, StringComparison.OrdinalIgnoreCase)).ToList();
-        var events = athleteSessions.Select(x => $"{x.Distance} · {x.Stroke}").Distinct().OrderBy(x => x).ToList();
+        var events = athleteSessions.Select(x => $"{x.Distance} · {x.Stroke}").Distinct()
+            .OrderBy(x =>
+            {
+                var parts = x.Split(" · ");
+                return parts.Length == 2 ? GetEventSortOrder(parts[0], parts[1]) : 10001;
+            })
+            .ThenBy(x => x)
+            .ToList();
         var selectedEvent = _performanceEventPicker.SelectedItem?.ToString();
         _performanceEventPicker.ItemsSource = events;
         if (events.Count == 0)
@@ -1746,6 +1826,7 @@ public partial class MainPage : ContentPage
             : null;
         if (!_showAllHistory && string.IsNullOrWhiteSpace(selectedAthlete))
         {
+            UpdateHistoryCount(0);
             _historyList.Add(InfoLabel("Select an athlete or tap All Athletes to view training history."));
             return;
         }
@@ -1753,6 +1834,7 @@ public partial class MainPage : ContentPage
         var filteredSessions = GetFilteredSessions().ToList();
         if (filteredSessions.Count == 0)
         {
+            UpdateHistoryCount(0);
             _historyList.Add(InfoLabel(_showAllHistory ? "No training history yet." : $"No training history for {selectedAthlete}."));
             return;
         }
@@ -1760,6 +1842,7 @@ public partial class MainPage : ContentPage
         var limitText = _historyLimitPicker?.SelectedItem?.ToString() ?? "10";
         if (limitText != "All" && int.TryParse(limitText, out int limit))
             filteredSessions = filteredSessions.Take(limit).ToList();
+        UpdateHistoryCount(filteredSessions.Count);
 
         for (int index = 0; index < filteredSessions.Count; index++)
         {
@@ -1867,6 +1950,12 @@ public partial class MainPage : ContentPage
                 _historyList.Add(panel);
             }
         }
+    }
+
+    private void UpdateHistoryCount(int count)
+    {
+        if (_historyTitleLabel is not null)
+            _historyTitleLabel.Text = $"Swim History ({count} Records)";
     }
 
     private void ToggleHistoryEditMode()
