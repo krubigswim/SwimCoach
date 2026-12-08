@@ -567,10 +567,27 @@ public partial class MainPage : ContentPage
             ColumnSpacing = 6,
             VerticalOptions = LayoutOptions.Center
         };
-        var historyTitle = SectionTitleWithIcon("Swim History (0 Records)", "🕒", "#60A5FA");
-        _historyTitleLabel = historyTitle.Children.OfType<Label>().Last();
+        var historyTitle = SectionTitleWithIcon("Swim History", "🕒", "#60A5FA");
+        var historyTitleLabel = historyTitle.Children.OfType<Label>().Last();
         historyTitle.VerticalOptions = LayoutOptions.Center;
-        historyHeader.Add(historyTitle, 0, 0);
+
+        _historyTitleLabel = new Label
+        {
+            Text = "(0 Records)",
+            FontSize = 11,
+            TextColor = Color.FromArgb("#9CA3AF"),
+            Margin = new Thickness(30, -2, 0, 0),
+            VerticalOptions = LayoutOptions.Start
+        };
+
+        var historyTitleStack = new VerticalStackLayout
+        {
+            Spacing = 0,
+            HorizontalOptions = LayoutOptions.Start,
+            VerticalOptions = LayoutOptions.Center,
+            Children = { historyTitle, _historyTitleLabel }
+        };
+        historyHeader.Add(historyTitleStack, 0, 0);
 
         _historyLimitPicker = new Picker
         {
@@ -1960,7 +1977,7 @@ public partial class MainPage : ContentPage
     private void UpdateHistoryCount(int count)
     {
         if (_historyTitleLabel is not null)
-            _historyTitleLabel.Text = $"Swim History ({count} Records)";
+            _historyTitleLabel.Text = $"({count} Records)";
     }
 
     private void ToggleHistoryEditMode()
