@@ -579,7 +579,7 @@ public partial class MainPage : ContentPage
         var historyCountBadge = new Border
         {
             Padding = new Thickness(8, 2),
-            Margin = new Thickness(43, 0, 0, 0),
+            Margin = new Thickness(58, 0, 0, 0),
             BackgroundColor = Color.FromArgb("#263449"),
             Stroke = Color.FromArgb("#3B5D82"),
             StrokeThickness = 1,
