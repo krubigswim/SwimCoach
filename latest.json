@@ -1,7 +1,7 @@
 {
-  "versionCode": 11,
-  "versionName": "1.9.4",
+  "versionCode": 12,
+  "versionName": "1.9.5",
   "apkUrl": "https://github.com/krubigswim/SwimCoach/releases/latest/download/SwimCoach.apk",
-  "sha256": "f9c22e99420b0514a6a4a215e7c516a636d7273297a32264deb4d4ce3e138c0e",
-  "releaseNotes": "SwimCoach v1.9.4 - Stopwatch swim event and athlete identity headers"
+  "sha256": "85b7b1141db855ee112645d4e4c041d1b7b5fd08c90400d79b7ce06b534534a1",
+  "releaseNotes": "SwimCoach v1.9.5 - Custom distance, event ordering and history record count"
 }
