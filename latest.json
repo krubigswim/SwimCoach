@@ -1,7 +1,7 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9.3",
+  "versionCode": 11,
+  "versionName": "1.9.4",
   "apkUrl": "https://github.com/krubigswim/SwimCoach/releases/latest/download/SwimCoach.apk",
-  "sha256": "559cb6968e2c3c6f6abb3c8971fded1c8b77077d9c3046a3729af59cee901a47",
-  "releaseNotes": "SwimCoach v1.9.3 - Production Auto Update with cache-busted manifest checks"
+  "sha256": "f9c22e99420b0514a6a4a215e7c516a636d7273297a32264deb4d4ce3e138c0e",
+  "releaseNotes": "SwimCoach v1.9.4 - Stopwatch swim event and athlete identity headers"
 }
