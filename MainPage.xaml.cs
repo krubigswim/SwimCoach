@@ -386,9 +386,8 @@ public partial class MainPage : ContentPage
         startChoices.Add(_startSoundButton, 0, 0);
         startChoices.Add(_startImmediateButton, 1, 0);
         timerCard.Add(startChoices);
-        timerCard.Add(_pauseButton);
 
-        // Place LAP and STREAMLINE above RESUME and RESET.
+        // LAP and STREAMLINE share the row directly above PAUSE / STOP.
         // LAP stays on the left; STREAMLINE is on the right.
         var splitActions = new Grid
         {
@@ -399,6 +398,9 @@ public partial class MainPage : ContentPage
         splitActions.Add(_streamlineButton, 1, 0);
         timerCard.Add(splitActions);
 
+        timerCard.Add(_pauseButton);
+
+        // Keep RESUME and RESET at their original compact ActionButton size.
         var secondaryActions = new HorizontalStackLayout { Spacing = 8 };
         secondaryActions.Add(_resumeButton);
         secondaryActions.Add(ActionButton("RESET", "#68798B", ResetTimer));
