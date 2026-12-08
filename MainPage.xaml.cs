@@ -398,6 +398,9 @@ public partial class MainPage : ContentPage
         splitActions.Add(_streamlineButton, 1, 0);
         timerCard.Add(splitActions);
 
+        // Add a deliberately large safety gap so PAUSE / STOP is not accidentally
+        // tapped while recording LAP or STREAMLINE during an athlete's swim.
+        _pauseButton.Margin = new Thickness(0, 34, 0, 0);
         timerCard.Add(_pauseButton);
 
         // Keep RESUME and RESET at their original compact ActionButton size.
