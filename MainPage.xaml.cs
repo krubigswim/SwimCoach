@@ -95,6 +95,7 @@ public partial class MainPage : ContentPage
         Title = $"SwimCoach by KruBig KhonKaen v{AppInfo.Current.VersionString}";
         Application.Current!.UserAppTheme = AppTheme.Dark;
         BuildInterface();
+        UpdateStopwatchEventLabel();
         LoadData();
         RefreshAthletes();
         // Collapse Athlete Management on startup whenever at least one athlete is saved on this device.
@@ -1386,6 +1387,7 @@ public partial class MainPage : ContentPage
             _lastSelectedAthleteId = _athletes[_athletePicker.SelectedIndex].Id;
         UpdateAthleteSummary();
         UpdateStopwatchAthleteLabel();
+        UpdateAthleteHeaderLabels();
     }
 
     private IEnumerable<TrainingSession> GetFilteredSessions()
