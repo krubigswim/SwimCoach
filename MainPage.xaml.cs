@@ -249,15 +249,20 @@ public partial class MainPage : ContentPage
         var timerCard = MakeCard();
         var stopwatchHeader = new VerticalStackLayout { Spacing = 4 };
 
-        var stopwatchTitleRow = new HorizontalStackLayout
+        var stopwatchTitleRow = new Grid
         {
-            Spacing = 6,
-            VerticalOptions = LayoutOptions.Center,
-            HorizontalOptions = LayoutOptions.Start
+            ColumnDefinitions =
+            {
+                new ColumnDefinition(GridLength.Auto),
+                new ColumnDefinition(GridLength.Star),
+                new ColumnDefinition(GridLength.Auto)
+            },
+            ColumnSpacing = 6,
+            VerticalOptions = LayoutOptions.Center
         };
         var stopwatchTitle = SectionTitleWithIcon("Stopwatch", "⏱", "#38BDF8");
         stopwatchTitle.VerticalOptions = LayoutOptions.Center;
-        stopwatchTitleRow.Add(stopwatchTitle);
+        stopwatchTitleRow.Add(stopwatchTitle, 0, 0);
         _stopwatchEventLabel = new Label
         {
             Text = "Freestyle · 25 m",
@@ -267,7 +272,7 @@ public partial class MainPage : ContentPage
             VerticalTextAlignment = TextAlignment.Center,
             LineBreakMode = LineBreakMode.TailTruncation
         };
-        stopwatchTitleRow.Add(_stopwatchEventLabel);
+        stopwatchTitleRow.Add(_stopwatchEventLabel, 1, 0);
 
         var stopwatchHelpButton = new Button
         {
@@ -289,7 +294,7 @@ public partial class MainPage : ContentPage
                 "START WITH SOUND",
                 "START WITH SOUND will randomly delay 0.8 - 2.3 seconds before the buzzer sounds.",
                 "OK");
-        stopwatchTitleRow.Add(stopwatchHelpButton);
+        stopwatchTitleRow.Add(stopwatchHelpButton, 2, 0);
         stopwatchHeader.Add(stopwatchTitleRow);
 
         _stopwatchAthletePicker = new Picker
@@ -419,10 +424,11 @@ public partial class MainPage : ContentPage
             VerticalTextAlignment = TextAlignment.Center,
             LineBreakMode = LineBreakMode.TailTruncation
         };
-        var personalBestTitleRow = new HorizontalStackLayout { Spacing = 5, VerticalOptions = LayoutOptions.Center };
-        personalBestTitleRow.Add(personalBestTitle);
-        personalBestTitleRow.Add(_personalBestAthleteLabel);
-        personalBestHeader.Add(personalBestTitleRow, 0, 0);
+        var personalBestTitleColumn = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center };
+        personalBestTitleColumn.Add(personalBestTitle);
+        _personalBestAthleteLabel.Margin = new Thickness(43, -2, 0, 0);
+        personalBestTitleColumn.Add(_personalBestAthleteLabel);
+        personalBestHeader.Add(personalBestTitleColumn, 0, 0);
         _personalBestCollapseButton = new Button
         {
             Text = "−",
@@ -463,10 +469,11 @@ public partial class MainPage : ContentPage
             VerticalTextAlignment = TextAlignment.Center,
             LineBreakMode = LineBreakMode.TailTruncation
         };
-        var performanceTitleRow = new HorizontalStackLayout { Spacing = 5, VerticalOptions = LayoutOptions.Center };
-        performanceTitleRow.Add(performanceTitle);
-        performanceTitleRow.Add(_performanceAthleteLabel);
-        performanceHeader.Add(performanceTitleRow, 0, 0);
+        var performanceTitleColumn = new VerticalStackLayout { Spacing = 2, VerticalOptions = LayoutOptions.Center };
+        performanceTitleColumn.Add(performanceTitle);
+        _performanceAthleteLabel.Margin = new Thickness(43, -2, 0, 0);
+        performanceTitleColumn.Add(_performanceAthleteLabel);
+        performanceHeader.Add(performanceTitleColumn, 0, 0);
         _performanceCollapseButton = new Button
         {
             Text = "+",
