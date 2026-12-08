@@ -388,19 +388,21 @@ public partial class MainPage : ContentPage
         timerCard.Add(startChoices);
         timerCard.Add(_pauseButton);
 
-        var secondaryActions = new HorizontalStackLayout { Spacing = 8 };
-        secondaryActions.Add(_resumeButton);
-        secondaryActions.Add(ActionButton("RESET", "#68798B", ResetTimer));
-        timerCard.Add(secondaryActions);
-
+        // Place LAP and STREAMLINE above RESUME and RESET.
+        // LAP stays on the left; STREAMLINE is on the right.
         var splitActions = new Grid
         {
             ColumnDefinitions = { new ColumnDefinition(GridLength.Star), new ColumnDefinition(GridLength.Star) },
             ColumnSpacing = 12
         };
-        splitActions.Add(_streamlineButton, 0, 0);
-        splitActions.Add(_lapButton, 1, 0);
+        splitActions.Add(_lapButton, 0, 0);
+        splitActions.Add(_streamlineButton, 1, 0);
         timerCard.Add(splitActions);
+
+        var secondaryActions = new HorizontalStackLayout { Spacing = 8 };
+        secondaryActions.Add(_resumeButton);
+        secondaryActions.Add(ActionButton("RESET", "#68798B", ResetTimer));
+        timerCard.Add(secondaryActions);
 
         _saveButton = ActionButton("SAVE", "#147D64", SaveSession);
         _saveButton.FontSize = 17;
