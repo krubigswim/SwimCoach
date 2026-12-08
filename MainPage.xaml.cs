@@ -39,6 +39,9 @@ public partial class MainPage : ContentPage
     private Label _timeLabel = null!;
     private Label _stopwatchResultLabel = null!;
     private Picker _stopwatchAthletePicker = null!;
+    private Label _stopwatchEventLabel = null!;
+    private Label _personalBestAthleteLabel = null!;
+    private Label _performanceAthleteLabel = null!;
     private Label _statusLabel = null!;
     private Label _streamlineLabel = null!;
     private VerticalStackLayout _lapList = null!;
@@ -254,6 +257,16 @@ public partial class MainPage : ContentPage
         var stopwatchTitle = SectionTitleWithIcon("Stopwatch", "⏱", "#38BDF8");
         stopwatchTitle.VerticalOptions = LayoutOptions.Center;
         stopwatchTitleRow.Add(stopwatchTitle);
+        _stopwatchEventLabel = new Label
+        {
+            Text = "Freestyle · 25 m",
+            FontSize = 12,
+            FontAttributes = FontAttributes.Bold,
+            TextColor = Color.FromArgb("#7DD3FC"),
+            VerticalTextAlignment = TextAlignment.Center,
+            LineBreakMode = LineBreakMode.TailTruncation
+        };
+        stopwatchTitleRow.Add(_stopwatchEventLabel);
 
         var stopwatchHelpButton = new Button
         {
@@ -396,7 +409,19 @@ public partial class MainPage : ContentPage
         };
         var personalBestTitle = SectionTitleWithIcon("Personal Best (PB)", "🏆", "#FBBF24");
         personalBestTitle.VerticalOptions = LayoutOptions.Center;
-        personalBestHeader.Add(personalBestTitle, 0, 0);
+        _personalBestAthleteLabel = new Label
+        {
+            Text = "",
+            FontSize = 11,
+            FontAttributes = FontAttributes.Bold,
+            TextColor = Color.FromArgb("#FDE68A"),
+            VerticalTextAlignment = TextAlignment.Center,
+            LineBreakMode = LineBreakMode.TailTruncation
+        };
+        var personalBestTitleRow = new HorizontalStackLayout { Spacing = 5, VerticalOptions = LayoutOptions.Center };
+        personalBestTitleRow.Add(personalBestTitle);
+        personalBestTitleRow.Add(_personalBestAthleteLabel);
+        personalBestHeader.Add(personalBestTitleRow, 0, 0);
         _personalBestCollapseButton = new Button
         {
             Text = "−",
@@ -428,7 +453,19 @@ public partial class MainPage : ContentPage
         };
         var performanceTitle = SectionTitleWithIcon("Performance Chart", "📈", "#34D399");
         performanceTitle.VerticalOptions = LayoutOptions.Center;
-        performanceHeader.Add(performanceTitle, 0, 0);
+        _performanceAthleteLabel = new Label
+        {
+            Text = "",
+            FontSize = 11,
+            FontAttributes = FontAttributes.Bold,
+            TextColor = Color.FromArgb("#A7F3D0"),
+            VerticalTextAlignment = TextAlignment.Center,
+            LineBreakMode = LineBreakMode.TailTruncation
+        };
+        var performanceTitleRow = new HorizontalStackLayout { Spacing = 5, VerticalOptions = LayoutOptions.Center };
+        performanceTitleRow.Add(performanceTitle);
+        performanceTitleRow.Add(_performanceAthleteLabel);
+        performanceHeader.Add(performanceTitleRow, 0, 0);
         _performanceCollapseButton = new Button
         {
             Text = "+",
@@ -798,6 +835,35 @@ public partial class MainPage : ContentPage
         var stroke = _strokePicker?.SelectedItem?.ToString() ?? "Unselected stroke";
         var distance = _distancePicker?.SelectedItem?.ToString() ?? "Unselected distance";
         _swimSetupSummaryLabel.Text = $"{stroke} · {distance}";
+        UpdateStopwatchEventLabel();
+    }
+
+    private void UpdateStopwatchEventLabel()
+    {
+        if (_stopwatchEventLabel is null) return;
+        var stroke = _strokePicker?.SelectedItem?.ToString() ?? "—";
+        var distance = _distancePicker?.SelectedItem?.ToString() ?? "—";
+        _stopwatchEventLabel.Text = $"{stroke} · {distance}";
+    }
+
+    private void UpdateAthleteHeaderLabels()
+    {
+        if (_athletePicker is null) return;
+
+        var athlete = (_athletePicker.SelectedIndex >= 0 && _athletePicker.SelectedIndex < _athletes.Count)
+            ? _athletes[_athletePicker.SelectedIndex]
+            : null;
+
+        string display = athlete is null
+            ? "Select athlete"
+            : athlete.BirthDate.HasValue
+                ? $"{athlete.Name} · {CalculateAge(athlete.BirthDate.Value, DateTime.Today)}Y"
+                : $"{athlete.Name} · Age —";
+
+        if (_personalBestAthleteLabel is not null)
+            _personalBestAthleteLabel.Text = display;
+        if (_performanceAthleteLabel is not null)
+            _performanceAthleteLabel.Text = display;
     }
 
     private static VerticalStackLayout MakeCard() => new()
@@ -1396,6 +1462,7 @@ public partial class MainPage : ContentPage
     private void RefreshPersonalBests()
     {
         if (_personalBestList is null) return;
+        UpdateAthleteHeaderLabels();
         _personalBestList.Children.Clear();
 
         var selectedAthlete = (_athletePicker?.SelectedIndex >= 0 && _athletePicker.SelectedIndex < _athletes.Count)
@@ -1472,6 +1539,7 @@ public partial class MainPage : ContentPage
     private void RefreshPerformanceChart()
     {
         if (_isRefreshingPerformanceChart || _performanceChartView is null || _performanceEventPicker is null || _performancePeriodPicker is null) return;
+        UpdateAthleteHeaderLabels();
         _isRefreshingPerformanceChart = true;
         try
         {
