@@ -567,10 +567,36 @@ public partial class MainPage : ContentPage
             ColumnSpacing = 6,
             VerticalOptions = LayoutOptions.Center
         };
-        var historyTitle = SectionTitleWithIcon("Swim History (0 Records)", "🕒", "#60A5FA");
-        _historyTitleLabel = historyTitle.Children.OfType<Label>().Last();
+        var historyTitleColumn = new VerticalStackLayout
+        {
+            Spacing = 3,
+            VerticalOptions = LayoutOptions.Center
+        };
+        var historyTitle = SectionTitleWithIcon("Swim History", "🕒", "#60A5FA");
         historyTitle.VerticalOptions = LayoutOptions.Center;
-        historyHeader.Add(historyTitle, 0, 0);
+        historyTitleColumn.Add(historyTitle);
+
+        var historyCountBadge = new Border
+        {
+            Padding = new Thickness(8, 2),
+            Margin = new Thickness(43, 0, 0, 0),
+            BackgroundColor = Color.FromArgb("#263449"),
+            Stroke = Color.FromArgb("#3B5D82"),
+            StrokeThickness = 1,
+            StrokeShape = new RoundRectangle { CornerRadius = 8 },
+            HorizontalOptions = LayoutOptions.Start
+        };
+        _historyTitleLabel = new Label
+        {
+            Text = "0 RECORDS",
+            FontSize = 10,
+            FontAttributes = FontAttributes.Bold,
+            TextColor = Color.FromArgb("#93C5FD"),
+            VerticalTextAlignment = TextAlignment.Center
+        };
+        historyCountBadge.Content = _historyTitleLabel;
+        historyTitleColumn.Add(historyCountBadge);
+        historyHeader.Add(historyTitleColumn, 0, 0);
 
         _historyLimitPicker = new Picker
         {
@@ -1960,7 +1986,7 @@ public partial class MainPage : ContentPage
     private void UpdateHistoryCount(int count)
     {
         if (_historyTitleLabel is not null)
-            _historyTitleLabel.Text = $"Swim History ({count} Records)";
+            _historyTitleLabel.Text = $"{count} RECORDS";
     }
 
     private void ToggleHistoryEditMode()
