@@ -1503,16 +1503,14 @@ public partial class MainPage : ContentPage
         }
 
         string selectedDistance = GetSelectedDistance();
-        if (_distancePicker.SelectedItem?.ToString() == "Other" &&
-            !int.TryParse(_customDistanceEntry.Text?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int customMeters))
+        if (_distancePicker.SelectedItem?.ToString() == "Other")
         {
-            await DisplayAlertAsync("Invalid Distance", "Please enter a valid distance in meters (a positive whole number).", "OK");
-            return;
-        }
-        else if (_distancePicker.SelectedItem?.ToString() == "Other" && customMeters <= 0)
-        {
-            await DisplayAlertAsync("Invalid Distance", "Distance must be greater than 0 meters.", "OK");
-            return;
+            if (!int.TryParse(_customDistanceEntry.Text?.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int customMeters) ||
+                customMeters <= 0)
+            {
+                await DisplayAlertAsync("Invalid Distance", "Please enter a positive whole number of meters.", "OK");
+                return;
+            }
         }
 
         var session = new TrainingSession
